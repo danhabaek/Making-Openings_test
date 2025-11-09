@@ -1,0 +1,135 @@
+/* 변수 선언 */
+:root {
+  /* color */
+  --bg: #DDDDDC;
+  --fg: #FF43B7;
+
+  /* size */
+  --padding: 12px;
+
+  /* Font Size */
+  --font-large: 18px;
+  --font-medium: 14px;
+  --font-small: 12px;
+    --font-micro: 10px;
+
+  /* Animation*/
+  --transition: 500ms ease;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "IBM Plex Mono", "IBM Plex Sans KR";
+  font-size: var(--font-small);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition);
+}
+
+/* 화면 정렬 컨테이너 */
+.wrap {
+  min-height: 100dvh;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  /* p와 카운트다운, D-day 모두 중앙 정렬 */
+}
+
+/* 스플래시 오버레이 */
+.splash {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: opacity var(--transition);
+}
+
+.splash.fade {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#splash {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  /* 필요시 */
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+}
+
+.splash-count {
+  position: absolute;
+  bottom: 6vh;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font: 600 18px/1.2 "IBM Plex Mono", monospace;
+  color: var(--fg);
+  letter-spacing: 0.06em;
+}
+
+#countdown-splash {
+  display: block;
+  font-size: clamp(18px, 4vw, 36px);
+}
+
+#dday-splash {
+  display: block;
+  opacity: .8;
+  margin-top: .25rem;
+}
+
+
+/* Lottie 캔버스 크기(로고와 겹치지 않도록 독립) */
+#bm.lottie {
+  width: 80vw;
+  max-width: 1080px;
+  aspect-ratio: 1/1;
+}
+
+/* 공개 예정 카운트다운 */
+.countdown {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+/* 로고: 어떤 기종이든 정확히 중앙에 */
+.logo {
+  width: clamp(120px, 48vw, 360px);
+  height: auto;
+  display: block;
+  margin-inline: auto;
+}
+
+/* D-day 문구 */
+.dday {
+  letter-spacing: 0.04em;
+  font-size: 26pt;
+  margin-top: 1.5rem;
+}
+
+/* 안내 텍스트 */
+.teaser-text {
+  margin-top: 98px;
+  line-height: 1.6;
+}
+
+/* 모바일 대비 약간의 반응형 여백/크기 조정 */
+@media (max-width: 360px) {
+  #bm.lottie {
+    width: 70vw;
+  }
+}

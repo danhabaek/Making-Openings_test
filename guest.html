@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Making Openings</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <div class="comment-form">
+        <div class="message-block" id="left">
+            <h3 class="dearprof">To. 김효빈, 천윤화</h3>
+        </div>
+
+        <div class="message-block" id="right">
+            <form id="commentForm" class="form-div">
+                <div class="form-group content">
+                    <textarea id="message" name="message" rows="4" required placeholder="따뜻한 메시지를 남겨주세요!"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="name"></label>
+                    <input type="text" id="name" name="name" required placeholder="이름을 입력하세요">
+                    <div id="status-container"></div>
+                </div>
+            </form>
+            <a href="guestbook.html">
+                <button>전송하기</button>
+            </a>
+        </div>
+    </div>
+    <script src="scripts/guestbook.js"></script>
+</body>
+
+</html>
